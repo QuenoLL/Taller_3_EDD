@@ -1,6 +1,15 @@
 #pragma once
+#include "Grafo.hpp"
 
+class GrafoMatriz : public Grafo{
+    private:
+        vector<vector<int>> matriz;
+        int arcos;
 
-class GrafoMatriz {
-    
-}
+    public:
+        GrafoMatriz(int n);
+        void agregarArco(int u, int v) override;
+        vector<int> vecinos(int u) override;
+        int numArcos() const override;
+        
+};
