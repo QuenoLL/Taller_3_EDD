@@ -10,11 +10,11 @@ class Camino {
         bool existe;
 
     public:
-        Camino();                                      // sin camino
-        Camino(const vector<string>& articulos);       // camino encontrado
+        Camino();                                      
+        Camino(const vector<string>& articulos);       
 
         bool getExiste() const;
-        int getClics() const;                          // artículos - 1, o -1 si no existe
+        int getClics() const;                          
         const vector<string>& getArticulos() const;
-        string toString() const;                       // "A -> B -> C" o "sin camino"
+        string toString() const;                       
 };

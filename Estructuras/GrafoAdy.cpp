@@ -23,12 +23,18 @@ void GrafoAdy::agregarArco(int u, int v){
     arcos++;
 }
 
+/**
+ * Retorna una lista de los vecinos o arcos que tenga un vector objetivo.
+ */
 vector<int> GrafoAdy::vecinos(int u){
     if(u < 0 || u >= n) return vector<int>();
 
     return listas[u];
 }
 
+/**
+ * Retorna el numero de arcos totales.
+ */
 int GrafoAdy::numArcos() const{
     return arcos;
 }
