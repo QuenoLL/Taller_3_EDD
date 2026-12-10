@@ -36,9 +36,7 @@ public:
     SistemaImpl();
     ~SistemaImpl() override = default;
 
-    void cargarDatos(const string& articulos,
-                     const string& enlaces,
-                     const string& modo) override;
+    void cargarDatos(const string& articulos, const string& enlaces, const string& modo) override;
 
     bool existeArticulo(const string& nombre) const override;
 
