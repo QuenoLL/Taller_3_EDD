@@ -1,17 +1,20 @@
 #pragma once
 #include <string>
 #include <vector>
+#include <utility>
 #include <memory>
 #include "InterfazSistema.hpp"
 #include "Buscador.hpp"
 #include "../Dominio/Camino.hpp"
 #include "../Dominio/Catalogo.hpp"
 #include "../Estructuras/Grafo.hpp"
-#include "../Estructuras/GrafoMatriz.hpp"
-#include "../Estructuras/GrafoAdy.hpp"
-#include "../Estructuras/GrafoArco.hpp"
 
 using namespace std;
+
+/**
+ * Implementacion
+ * Administra catalogo, representaciones del grafo, buscadores, y la jeecucion de experimentos
+ */
 
 class SistemaImpl : public InterfazSistema {
 private:
@@ -25,23 +28,30 @@ private:
     unique_ptr<Buscador> bfs;
     unique_ptr<Buscador> dfs;
 
+//Pares extra
+ 
+    vector<pair<string, string>> paresExtra;
+
     // Representación que usan las consultas por consola (la primera disponible)
     Grafo* grafoActivo() const;
 
     // Busca con el algoritmo y el grafo dados, y traduce ids -> nombres
-    Camino buscar(Buscador& algoritmo, const Grafo& grafo,
+    Camino buscar(const Buscador& algoritmo, const Grafo& grafo,
                   const string& origen, const string& destino) const;
 
 public:
     SistemaImpl();
     ~SistemaImpl() override = default;
 
-    void cargarDatos(const string& articulos, const string& enlaces, const string& modo) override;
+    bool cargarDatos(const string& articulos, const string& enlaces, const string& modo) override;
 
     bool existeArticulo(const string& nombre) const override;
+    
+    bool tieneGrafoActivo() const override;
 
     Camino buscarBFS(const string& origen, const string& destino) override;
     Camino buscarDFS(const string& origen, const string& destino) override;
 
+    void agregarParExperimento(const string& origen, const string& destino) override;
     void ejecutarExperimentos() override;
 };

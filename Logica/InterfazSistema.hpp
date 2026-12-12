@@ -16,13 +16,13 @@ class InterfazSistema{
           * Retorna true si ambos archivos se leyeron bien, false d elo contrario.
         */
 
-        virtual void cargarDatos(const string& articulos, const string& enlaces, const string& modo) = 0;
+        virtual bool cargarDatos(const string& articulos, const string& enlaces, const string& modo) = 0;
 
         /**
          * Verifica si existe
          */
 
-        virtual bool existeArticulo(const string& nombre) = 0;
+        virtual bool existeArticulo(const string& nombre) const = 0;
 
         /**
          * Indica si existe grafo o no
