@@ -10,16 +10,16 @@ class Grafo{
         Grafo(int n){
             this-> n = n;
         }
-        int numVertices(){
+        int numVertices() const {
             return n;
         }
 
         virtual void agregarArco(int u, int v) = 0;
-        virtual vector<int> vecinos(int u) = 0;
+        virtual vector<int> vecinos(int u) const = 0;
         virtual int numArcos() const = 0;
 
 
-        virtual ~Grafo();
+        virtual ~Grafo() = default;
 
 
 };

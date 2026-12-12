@@ -23,7 +23,7 @@ void GrafoArco::agregarArco(int u, int v){
  * Retorna una lista con los vecinos, vectores que tienen una relacion, arco, con
  * un vector objetivo.
  */
-vector<int> GrafoArco::vecinos(int u){
+vector<int> GrafoArco::vecinos(int u) const{
     vector<int> resultado;
 
     if(u < 0 || u >= n) return resultado;

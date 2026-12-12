@@ -8,5 +8,5 @@
  */
 class DFS : public Buscador{
     public:
-        Camino buscar(Grafo& grafo, const Catalogo& catalogo, int origen, int destino) override;
+        Camino buscar(const Grafo& grafo, const Catalogo& catalogo, int origen, int destino)const override;
 };

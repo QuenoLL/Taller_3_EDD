@@ -2,9 +2,9 @@
 #include <queue>
 
 /**
- * 
+ * Busca el camino mas corto entre origen y destino
  */
-Camino BFS::buscar(Grafo& grafo, const Catalogo& catalogo, int origen, int destino){
+Camino BFS::buscar(const Grafo& grafo, const Catalogo& catalogo, int origen, int destino) const {
     int n = grafo.numVertices();
 
     if(origen < 0 || origen >= n || destino < 0 || destino >= n) return Camino();
@@ -34,5 +34,5 @@ Camino BFS::buscar(Grafo& grafo, const Catalogo& catalogo, int origen, int desti
         }
     }
 
-    return reconstruirCamino(padre, origen, destino, catalogo);// Llamo al metodo del buscadorx
+    return reconstruirCamino(padre, origen, destino, catalogo);// Reconstruye el camino de origen a destino
 }

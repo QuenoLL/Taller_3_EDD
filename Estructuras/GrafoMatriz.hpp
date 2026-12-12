@@ -9,7 +9,7 @@ class GrafoMatriz : public Grafo{
     public:
         GrafoMatriz(int n);
         void agregarArco(int u, int v) override;
-        vector<int> vecinos(int u) override;
+        vector<int> vecinos(int u) const override;
         int numArcos() const override;
         
 };

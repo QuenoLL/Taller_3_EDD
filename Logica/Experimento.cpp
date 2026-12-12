@@ -42,7 +42,8 @@ void Experimento::cargarParesTaller(){
  * Repite la busqueda y retorna el promedio en ms. El reloj solo rodea a
  * buscar(): no se incluye la lectura de archivos ni la construccion del grafo.
  */
-double Experimento::medirTiempo(Buscador& buscador, Grafo& grafo, const Catalogo& catalogo, int origen, int destino) const{
+double Experimento::medirTiempo(const Buscador& buscador, const Grafo& grafo, 
+    const Catalogo& catalogo, int origen, int destino) const{
     volatile int sumidero = 0; // evita que el compilador elimine la busqueda
     double totalMs = 0;
 
@@ -70,7 +71,7 @@ string Experimento::clicsComoTexto(const Camino& camino) const{
 /**
  * Ejecuta un experimento segun un grado dado, ya sea de cualquier tipo que sea.
  */
-void Experimento::ejecutar(const Catalogo& catalogo, Grafo& grafo, string nombreGrafo){
+void Experimento::ejecutar(const Catalogo& catalogo, const Grafo& grafo, string nombreGrafo) const {
     BFS bfs;
     DFS dfs;
 

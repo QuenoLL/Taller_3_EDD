@@ -26,7 +26,8 @@ class Experimento{
 
         // Repite la busqueda "repeticiones" veces y retorna el tiempo
         // promedio en milisegundos. Mide solo la busqueda.
-        double medirTiempo(Buscador& buscador, Grafo& grafo, const Catalogo& catalogo, int origen, int destino) const;
+        double medirTiempo(const Buscador& buscador, const Grafo& grafo, 
+            const Catalogo& catalogo, int origen, int destino) const;
 
         // Retorna los clics como texto, o "sin camino" si no existe.
         string clicsComoTexto(const Camino& camino) const;
@@ -44,5 +45,5 @@ class Experimento{
         // cada par: clics de BFS y DFS, y tiempo promedio (ms) de cada uno.
         // "nombreGrafo" solo se usa para titular la salida
         // (ej: "Matriz de adyacencia").
-        void ejecutar(const Catalogo& catalogo, Grafo& grafo, string nombreGrafo);
+        void ejecutar(const Catalogo& catalogo, const Grafo& grafo, string nombreGrafo) const ;
 };

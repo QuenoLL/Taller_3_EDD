@@ -24,7 +24,7 @@ void GrafoMatriz::agregarArco(int u, int v){
 /**
  * Retorna una lista llena de los vecinos de un vector en especifico.
  */
-vector<int> GrafoMatriz::vecinos(int u){
+vector<int> GrafoMatriz::vecinos(int u) const {
     vector<int> resultado;
     if(u < 0 || u >= n) return resultado;
 
@@ -38,7 +38,7 @@ vector<int> GrafoMatriz::vecinos(int u){
 }
 
 /**
- * Retirna la cantidad de arcos, relaciones entre vectores
+ * Retorna la cantidad de arcos, relaciones entre vectores
  * que tengo la matriz de adyacencia.
  */
 int GrafoMatriz::numArcos() const{

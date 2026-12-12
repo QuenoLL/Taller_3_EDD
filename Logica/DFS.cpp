@@ -5,7 +5,7 @@
 /**
  * Busca el camino segun un origen y destino mediante DFS, osea por profundidad.
  */
-Camino DFS::buscar(Grafo& grafo, const Catalogo& catalogo, int origen, int destino){
+Camino DFS::buscar(const Grafo& grafo, const Catalogo& catalogo, int origen, int destino)const {
     int n = grafo.numVertices();
 
     // Ids invalidos: no hay camino.

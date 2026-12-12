@@ -23,6 +23,6 @@ class Buscador{
         /**
          * Busca y retorna el camino segun el origen y destino del parametro de la funcion.
          */
-        virtual Camino buscar(Grafo& grafo, const Catalogo& catalogo, int origen, int destino) = 0;
+        virtual Camino buscar(const Grafo& grafo, const Catalogo& catalogo, int origen, int destino) const = 0;
         virtual ~Buscador(){}
 };
