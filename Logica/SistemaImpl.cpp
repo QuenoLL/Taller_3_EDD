@@ -35,8 +35,8 @@
         int idOrigen = catalogo.obtenerId(origen);
         int idDestino = catalogo.obtenerId(destino);
 
-        if(idOrigen == -1 || idDestino == 1){
-            return camino();
+        if(idOrigen == -1 || idDestino == -1){
+            return Camino();
         }
         return algoritmo.buscar(grafo, catalogo, idOrigen, idDestino);
     }
@@ -64,7 +64,7 @@
         //Lectura
         ifstream archivoArticulos(articulos);
         if(!archivoArticulos.is_open()){
-            cerr << "Error: No se pudo abrir el archivo de articulos" << articulos << endl;
+            cerr << "Error: No se pudo abrir el archivo de articulos: " << articulos << endl;
             return false;
         }
 
@@ -82,7 +82,7 @@
         int n = catalogo.cantidad();
         if(construirMatriz) matriz.reset(new GrafoMatriz(n));
         if(construirLista) lista.reset(new GrafoAdy(n));
-        if (construirArco) arco.reset(new GrafoArco(n));
+        if (construirArcos) arcos.reset(new GrafoArco(n));
 
         // Lectura de enklaces y carga de arcos
 
